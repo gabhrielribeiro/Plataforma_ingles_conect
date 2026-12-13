@@ -1,16 +1,42 @@
 {% extends 'base.html' %}
 
-{% block title %}EnglishConnect — Inglês para conversar{% endblock %}
+{% block title %}EnglishConnect — Área de estudos{% endblock %}
 
 {% block content %}
-  <section class="hero">
-    <p class="eyebrow">EnglishConnect</p>
-    <h1>Aprenda, ouça, repita e converse.</h1>
-    <p class="lead">Uma plataforma simples para estudar inglês com aulas, vocabulário, diálogos e prática de pronúncia.</p>
-    {% if user.is_authenticated %}
-      <p class="notice">As aulas estarão disponíveis aqui na próxima etapa.</p>
+  {% if user.is_authenticated %}
+    <section class="page-heading">
+      <p class="eyebrow">Área do aluno</p>
+      <h1>Suas aulas de inglês</h1>
+      <p class="lead">Escolha uma aula para ouvir, aprender vocabulário e praticar conversação.</p>
+    </section>
+
+    {% if lessons %}
+      <section class="lesson-grid" aria-label="Aulas disponíveis">
+        {% for lesson in lessons %}
+          <article class="lesson-card">
+            {% if lesson.cover_image %}
+              <img class="lesson-cover" src="{{ lesson.cover_image.url }}" alt="Capa da aula {{ lesson.title }}">
+            {% else %}
+              <div class="lesson-cover lesson-cover-empty" aria-hidden="true">EnglishConnect</div>
+            {% endif %}
+            <div class="lesson-card-content">
+              <h2>{{ lesson.title }}</h2>
+              <p>{{ lesson.description|truncatewords:24 }}</p>
+              <a class="button" href="{% url 'lesson_detail' lesson.pk %}">Abrir aula</a>
+            </div>
+          </article>
+        {% endfor %}
+      </section>
     {% else %}
-      <a class="button" href="{% url 'register' %}">Começar agora</a>
+      <p class="empty-state">Ainda não há aulas publicadas. Volte em breve!</p>
     {% endif %}
-  </section>
+  {% else %}
+    <section class="hero">
+      <p class="eyebrow">EnglishConnect</p>
+      <h1>Aprenda, ouça, repita e converse.</h1>
+      <p class="lead">Uma plataforma simples para estudar inglês com aulas, vocabulário, diálogos e prática de pronúncia.</p>
+      <a class="button" href="{% url 'register' %}">Começar agora</a>
+      <p class="form-footer">Já tem uma conta? <a href="{% url 'login' %}">Entrar</a></p>
+    </section>
+  {% endif %}
 {% endblock %}
