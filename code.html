@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lição 4: Passatempos e interesses — EnglishConnect Online</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ec-leaf': '#6DB344',
+        'ec-pine': '#21522A',
+        'ec-charcoal': '#58595B',
+        'success': '#1D6C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0C6124',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF4E0',
+        'on-warning-container': '#5C3600',
+        'primary': '#0C6124',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D7A3A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#2D6C00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6F4DC',
+        'on-secondary-container': '#205100',
+        'tertiary': '#2C5D34',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#45764A',
+        'on-tertiary-container': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FB',
+        'on-background': '#1A1C1D',
+        'surface': '#FAF9FB',
+        'surface-dim': '#DADADC',
+        'surface-bright': '#FAF9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F5',
+        'surface-container': '#EEEDF0',
+        'surface-container-high': '#E8E8EA',
+        'surface-container-highest': '#E3E2E4',
+        'on-surface': '#1A1C1D',
+        'surface-variant': '#DBE5D7',
+        'on-surface-variant': '#40493E',
+        'outline': '#707A6D',
+        'outline-variant': '#BFC9BB',
+        'inverse-surface': '#2F3032',
+        'inverse-on-surface': '#F1F0F2',
+        'inverse-primary': '#89D98D',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Open Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&amp;family=Open+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Institutional Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark matching official EnglishConnect identity -->
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#home" class="flex items-baseline gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="font-display text-headline-lg text-primary-container font-bold tracking-tight">English</span>
+            <span class="font-display text-headline-lg text-ec-charcoal italic font-medium tracking-tight">Connect</span>
+            <span class="font-display text-headline-md text-primary-container font-semibold ml-1">2</span>
+          </a>
+
+          <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#home" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Início</a>
+            <a href="#courses" class="font-label text-label-lg text-primary border-b-2 border-primary py-5">Cursos</a>
+            <a href="#progress" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Meu progresso</a>
+            <a href="#groups" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Grupos de conversação</a>
+          </nav>
+        </div>
+
+        <!-- Global Utility Controls -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">PT-BR</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWwNRl_xFmhBfEc9oUfiZSkn6GUajKaL-qnSzUp4xmWFsZePBAE97KEi7aaeQt0Ml24wM2kkwStL9u7i6_HTTMMLsLhx06zldZNcpC0KDcq-TSt93EhJ5SuGhckuTAhPzQTOpPSZ4sm2RW3FezdhO0Ah2LnNM_oVng_s-r7NLRfd1kXcpfV5SrDSkWaQyIkRI7lk_2bZL8nVT_VJhJ7DHygZ8MflP2CENXa6MDPkbcrOVeJsZ8N9me5sn9Mg" alt="Perfil da aluna: Ana Silva" class="w-8 h-8 rounded-full object-cover border border-outline-variant">
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg text-on-surface">Ana Silva</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Lesson Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Contextual Breadcrumb & Lesson Header -->
+      <section aria-labelledby="lesson-title" class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <nav aria-label="Navegação estrutural" class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <a href="#course" class="font-label text-label-sm hover:text-primary transition-colors duration-state-change">EnglishConnect 2</a>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <a href="#unit-1" class="font-label text-label-sm hover:text-primary transition-colors duration-state-change">Unidade 1: Vida cotidiana</a>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">Lição 4 de 25</span>
+          </nav>
+
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Nível 2 · Iniciante-intermediário</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-prose">
+            <!-- COMPONENT: typography-display -->
+            <h1 id="lesson-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Lição 4: Passatempos e interesses</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Objetivo: aprenda a falar sobre o que você gosta de fazer no seu tempo livre e a perguntar sobre os passatempos de outras pessoas.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-surface-container-lowest text-primary border border-outline-variant hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Guia de estudos</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="complete-lesson-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span id="complete-lesson-label" data-design-text-token="label-lg" class="font-label text-label-lg">Marcar lição como concluída</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Main Column (8 cols): Tabs + Dialogue & Audio Player + Vocabulary -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant">
+              <div role="tablist" aria-label="Seções da lição" class="flex items-center gap-gutter-lg">
+                <button role="tab" id="tab-dialogue" aria-selected="true" aria-controls="panel-dialogue" tabindex="0" class="lesson-tab pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Diálogo e áudio</span>
+                </button>
+                <button role="tab" id="tab-vocabulary" aria-selected="false" aria-controls="panel-vocabulary" tabindex="-1" class="lesson-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Vocabulário (6)</span>
+                </button>
+                <button role="tab" id="tab-patterns" aria-selected="false" aria-controls="panel-patterns" tabindex="-1" class="lesson-tab pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Estruturas de frases</span>
+                </button>
+              </div>
+
+              <button id="toggle-pt-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs pb-gutter-sm font-label text-label-sm text-primary hover:text-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">subtitles</span>
+                <span id="toggle-pt-label" data-design-text-token="label-sm">Dicas em português: ativadas</span>
+              </button>
+            </div>
+
+            <!-- TAB PANEL 1: Dialogue & Audio Player -->
+            <div role="tabpanel" id="panel-dialogue" aria-labelledby="tab-dialogue" tabindex="0" class="flex flex-col gap-gutter-lg">
+              <!-- Integrated Lesson Audio Player -->
+              <section aria-label="Reprodutor de áudio da lição" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <!-- COMPONENT: button-icon -->
+                    <button id="audio-play-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reproduzir áudio do diálogo" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                      <span id="audio-play-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
+                    </button>
+
+                    <div>
+                      <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Conversa: Planos para o fim de semana</h2>
+                      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ouça Ana e David e acompanhe o diálogo linha por linha.</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-sm">
+                    <button id="speed-toggle-btn" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface-container-low font-mono text-mono-sm text-on-surface hover:bg-surface-variant transition-colors duration-state-change tabular-nums">1.0x</button>
+                    <span id="audio-timecode" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:18 / 01:12</span>
+                  </div>
+                </div>
+
+                <!-- Scrubbable Audio Progress Bar -->
+                <div class="flex items-center gap-gutter-sm">
+                  <div id="audio-progress-track" class="relative flex-1 h-2 bg-surface-container rounded-full overflow-hidden cursor-pointer" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                    <div id="audio-progress-fill" class="h-full bg-primary rounded-full transition-colors duration-state-change" style="width: 25%;"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Dialogue Script Card -->
+              <section aria-label="Diálogo da conversa" class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant shadow-sm">
+                <!-- Line 1 (Active) -->
+                <div data-line="0" class="dialogue-line p-gutter-lg flex items-start gap-gutter-md bg-secondary-container/40 transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtDmHsZ0kDTHyya5DDZWlvbVcH78UDHMaW6HxLa6VRq2S860dgI5qZZDPDMn7daJJ3mCa6T_c2f4KF2I9FzCkfXzs65jQUhJyuF6AzTiWPdarJGQ41GSh6WB7alAsbELRXn4g5DasNoTTPbIhj2IzjNowU-ivlNiuec1by1pG-bnycUPW5WVqousyQlo5D5bKx4MUtc58BKMy1Z8HOavyXkwXw3xTx-t_jTDFMg9Psg5dn4ExwT6uQFyhrvE0" alt="David" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">David</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:04</span>
+                    </div>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Hi Ana! What do you like to do in your free time?</p>
+                    <p class="pt-hint font-body text-body-md text-on-surface-variant italic">Oi Ana! O que você gosta de fazer no seu tempo livre?</p>
+                  </div>
+                  <button type="button" aria-label="Reproduzir fala de David" class="line-play-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+
+                <!-- Line 2 -->
+                <div data-line="1" class="dialogue-line p-gutter-lg flex items-start gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWwNRl_xFmhBfEc9oUfiZSkn6GUajKaL-qnSzUp4xmWFsZePBAE97KEi7aaeQt0Ml24wM2kkwStL9u7i6_HTTMMLsLhx06zldZNcpC0KDcq-TSt93EhJ5SuGhckuTAhPzQTOpPSZ4sm2RW3FezdhO0Ah2LnNM_oVng_s-r7NLRfd1kXcpfV5SrDSkWaQyIkRI7lk_2bZL8nVT_VJhJ7DHygZ8MflP2CENXa6MDPkbcrOVeJsZ8N9me5sn9Mg" alt="Ana" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-ec-pine">Ana</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:18</span>
+                    </div>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">I really enjoy cooking with my family and listening to music. How about you?</p>
+                    <p class="pt-hint font-body text-body-md text-on-surface-variant italic">Eu gosto muito de cozinhar com a minha família e ouvir música. E você?</p>
+                  </div>
+                  <button type="button" aria-label="Reproduzir fala de Ana" class="line-play-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+
+                <!-- Line 3 -->
+                <div data-line="2" class="dialogue-line p-gutter-lg flex items-start gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtDmHsZ0kDTHyya5DDZWlvbVcH78UDHMaW6HxLa6VRq2S860dgI5qZZDPDMn7daJJ3mCa6T_c2f4KF2I9FzCkfXzs65jQUhJyuF6AzTiWPdarJGQ41GSh6WB7alAsbELRXn4g5DasNoTTPbIhj2IzjNowU-ivlNiuec1by1pG-bnycUPW5WVqousyQlo5D5bKx4MUtc58BKMy1Z8HOavyXkwXw3xTx-t_jTDFMg9Psg5dn4ExwT6uQFyhrvE0" alt="David" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">David</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:36</span>
+                    </div>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">I love playing soccer on Saturdays, and I am learning to play the guitar.</p>
+                    <p class="pt-hint font-body text-body-md text-on-surface-variant italic">Eu adoro jogar futebol aos sábados e estou aprendendo a tocar violão.</p>
+                  </div>
+                  <button type="button" aria-label="Reproduzir segunda fala de David" class="line-play-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+
+                <!-- Line 4 -->
+                <div data-line="3" class="dialogue-line p-gutter-lg flex items-start gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAWwNRl_xFmhBfEc9oUfiZSkn6GUajKaL-qnSzUp4xmWFsZePBAE97KEi7aaeQt0Ml24wM2kkwStL9u7i6_HTTMMLsLhx06zldZNcpC0KDcq-TSt93EhJ5SuGhckuTAhPzQTOpPSZ4sm2RW3FezdhO0Ah2LnNM_oVng_s-r7NLRfd1kXcpfV5SrDSkWaQyIkRI7lk_2bZL8nVT_VJhJ7DHygZ8MflP2CENXa6MDPkbcrOVeJsZ8N9me5sn9Mg" alt="Ana" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex-1 flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-ec-pine">Ana</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:54</span>
+                    </div>
+                    <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">That sounds fun! Do you practice with friends?</p>
+                    <p class="pt-hint font-body text-body-md text-on-surface-variant italic">Parece divertido! Você pratica com amigos?</p>
+                  </div>
+                  <button type="button" aria-label="Reproduzir segunda fala de Ana" class="line-play-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- TAB PANEL 2: Vocabulary Section -->
+            <div role="tabpanel" id="panel-vocabulary" aria-labelledby="tab-vocabulary" tabindex="0" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <!-- Vocab Card 1 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">free time</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/friː taɪm/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">tempo livre</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de free time" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;I read books in my free time.&#34;</p>
+              </article>
+
+              <!-- Vocab Card 2 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to cook</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/tə kʊk/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">cozinhar</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de to cook" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;She likes to cook dinner on Sundays.&#34;</p>
+              </article>
+
+              <!-- Vocab Card 3 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to listen to music</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/ˈlɪs.ən tə ˈmjuː.zɪk/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">ouvir música</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de to listen to music" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;We listen to music while walking.&#34;</p>
+              </article>
+
+              <!-- Vocab Card 4 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to play sports</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/pleɪ spɔːrts/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">praticar esportes</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de to play sports" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;Do you like to play sports with friends?&#34;</p>
+              </article>
+
+              <!-- Vocab Card 5 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to practice</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/ˈpræk.tɪs/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">praticar</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de to practice" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;I practice English for 20 minutes daily.&#34;</p>
+              </article>
+
+              <!-- Vocab Card 6 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to enjoy</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">/ɪnˈdʒɔɪ/</span>
+                    <p class="pt-hint font-body text-body-md text-primary font-medium mt-gutter-xs">aproveitar / gostar de</p>
+                  </div>
+                  <button type="button" aria-label="Ouvir pronúncia de to enjoy" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">&#34;I enjoy spending time outdoors.&#34;</p>
+              </article>
+            </div>
+
+            <!-- TAB PANEL 3: Sentence Patterns -->
+            <div role="tabpanel" id="panel-patterns" aria-labelledby="tab-patterns" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Perguntando sobre passatempos</h3>
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What do you like to do in your free time?</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Resposta: I like to <span class="text-primary font-semibold">[verbo]</span> + <span class="text-primary font-semibold">[atividade]</span>.</p>
+                </div>
+                <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I enjoy <span class="text-primary">[verb + -ing]</span>.</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Exemplo: &#34;I enjoy cooking with my family.&#34;</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Quick Vocabulary Preview Strip (visible below Dialogue for effortless reference) -->
+          <section aria-label="Prévia do vocabulário principal" class="flex flex-col gap-gutter-md pt-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Vocabulário principal</h2>
+              <button id="view-all-vocab-btn" type="button" class="font-label text-label-lg text-primary hover:text-primary-container transition-colors duration-state-change">
+                Ver todas as 6 palavras
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+              <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">free time</p>
+                  <p class="pt-hint font-body text-body-md text-on-surface-variant">tempo livre</p>
+                </div>
+                <button type="button" aria-label="Ouvir free time" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+
+              <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to cook</p>
+                  <p class="pt-hint font-body text-body-md text-on-surface-variant">cozinhar</p>
+                </div>
+                <button type="button" aria-label="Ouvir to cook" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+
+              <div class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">to practice</p>
+                  <p class="pt-hint font-body text-body-md text-on-surface-variant">praticar</p>
+                </div>
+                <button type="button" aria-label="Ouvir to practice" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-variant transition-colors duration-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Sidebar Column (4 cols): Recording Interface & Conversation Group Prep -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- Speaking & Recording Interface -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-on-surface">Prática de fala</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Grave sua leitura da frase abaixo e depois ouça a gravação.</p>
+              </div>
+              <span id="recording-status-dot" class="hidden w-2.5 h-2.5 rounded-full bg-error mt-2 shrink-0" role="status" aria-label="Gravação em andamento"></span>
+            </header>
+
+            <!-- Target Phrase Box -->
+            <div class="p-gutter-md rounded bg-surface-variant/50 border border-outline-variant flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Frase-alvo</span>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">&#34;I really enjoy cooking with my family.&#34;</p>
+            </div>
+
+            <!-- Waveform & Timer Display -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div id="waveform-bars" class="flex items-center gap-1 h-8" aria-hidden="true">
+                <span class="w-1 h-3 bg-primary/40 rounded-full"></span>
+                <span class="w-1 h-5 bg-primary/60 rounded-full"></span>
+                <span class="w-1 h-7 bg-primary rounded-full"></span>
+                <span class="w-1 h-4 bg-primary/60 rounded-full"></span>
+                <span class="w-1 h-6 bg-primary rounded-full"></span>
+                <span class="w-1 h-3 bg-primary/40 rounded-full"></span>
+                <span class="w-1 h-5 bg-primary/70 rounded-full"></span>
+                <span class="w-1 h-4 bg-primary/50 rounded-full"></span>
+              </div>
+              <span id="record-timer" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">00:00</span>
+            </div>
+
+            <!-- Recording Controls -->
+            <footer class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <button id="record-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span id="record-btn-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                <span id="record-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Gravar pronúncia</span>
+              </button>
+
+              <button id="playback-recording-btn" type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant cursor-not-allowed transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Ouvir minha gravação</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Weekly Conversation Group Prep Card -->
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBx9T0_9UUYb05svRTGwhQ4khv8KvqZgwaXFI8a_5_P1WxMyZTapGA2hToYYEQarca9QiN-5KAJyLpflItSVf2zum8A9qfCNBHeVkpsRWAnHhAHfGFzEFrVUZdIm7gmQiv88FHJaNtwSl-bZA_nk5Fncooqcs4Kq3yDAjerBR-KWFTpwpL7bTwqL2kP4st2lDItFMau0z5HsZPHIcAmMEu-iFj15UUGgB48gTDQMUZLgfnE4oYLlTnvz5fisy8KOHRjr_Xu3g" alt="Alunos praticando inglês juntos em uma mesa" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Grupo de conversação</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tudo pronto para o grupo semanal?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Quinta-feira às 19h · Prepare dois passatempos para compartilhar com sua dupla.
+              </p>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">EnglishConnect Online · Currículo do nível 2</p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#help" class="font-label text-label-sm hover:text-primary transition-colors duration-state-change">Central de ajuda</a>
+          <a href="#privacy" class="font-label text-label-sm hover:text-primary transition-colors duration-state-change">Privacidade</a>
+          <a href="#terms" class="font-label text-label-sm hover:text-primary transition-colors duration-state-change">Termos de participação</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Tab switching
+      const tabs = document.querySelectorAll('.lesson-tab');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+
+      function activateTab(tabId) {
+        tabs.forEach((tab) => {
+          const isSelected = tab.id === tabId;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          tab.classList.toggle('border-primary', isSelected);
+          tab.classList.toggle('text-primary', isSelected);
+          tab.classList.toggle('border-transparent', !isSelected);
+          tab.classList.toggle('text-on-surface-variant', !isSelected);
+        });
+        panels.forEach((panel) => {
+          const targetId = document.getElementById(tabId).getAttribute('aria-controls');
+          if (panel.id === targetId) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activateTab(tab.id));
+      });
+
+      const viewAllVocabBtn = document.getElementById('view-all-vocab-btn');
+      if (viewAllVocabBtn) {
+        viewAllVocabBtn.addEventListener('click', () => activateTab('tab-vocabulary'));
+      }
+
+      // Portuguese hints toggle
+      const togglePtBtn = document.getElementById('toggle-pt-btn');
+      const togglePtLabel = document.getElementById('toggle-pt-label');
+      let ptVisible = true;
+      togglePtBtn.addEventListener('click', () => {
+        ptVisible = !ptVisible;
+        togglePtBtn.setAttribute('aria-pressed', String(ptVisible));
+        togglePtLabel.textContent = ptVisible ? 'Dicas em português: ativadas' : 'Dicas em português: desativadas';
+        document.querySelectorAll('.pt-hint').forEach((el) => {
+          el.classList.toggle('hidden', !ptVisible);
+        });
+      });
+
+      // Audio player simulation
+      const playBtn = document.getElementById('audio-play-btn');
+      const playIcon = document.getElementById('audio-play-icon');
+      const progressFill = document.getElementById('audio-progress-fill');
+      const timecode = document.getElementById('audio-timecode');
+      const speedBtn = document.getElementById('speed-toggle-btn');
+      const lines = document.querySelectorAll('.dialogue-line');
+      let isPlaying = false;
+      let currentSeconds = 18;
+      const totalSeconds = 72;
+      let playTimer = null;
+      const speeds = ['1.0x', '0.75x', '1.25x'];
+      let speedIdx = 0;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function updateAudioUI() {
+        const pct = Math.min(100, Math.round((currentSeconds / totalSeconds) * 100));
+        progressFill.style.width = pct + '%';
+        timecode.textContent = formatTime(currentSeconds) + ' / 01:12';
+        const activeIdx = Math.min(3, Math.floor((currentSeconds / totalSeconds) * 4));
+        lines.forEach((line, idx) => {
+          line.classList.toggle('bg-secondary-container/40', idx === activeIdx);
+        });
+      }
+
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        if (isPlaying) {
+          playTimer = setInterval(() => {
+            currentSeconds = currentSeconds >= totalSeconds ? 0 : currentSeconds + 1;
+            updateAudioUI();
+          }, 1000);
+        } else {
+          clearInterval(playTimer);
+        }
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        speedBtn.textContent = speeds[speedIdx];
+      });
+
+      // Recording simulation
+      const recordBtn = document.getElementById('record-btn');
+      const recordIcon = document.getElementById('record-btn-icon');
+      const recordLabel = document.getElementById('record-btn-label');
+      const recordDot = document.getElementById('recording-status-dot');
+      const recordTimerEl = document.getElementById('record-timer');
+      const playbackBtn = document.getElementById('playback-recording-btn');
+      let isRecording = false;
+      let recSeconds = 0;
+      let recInterval = null;
+
+      recordBtn.addEventListener('click', () => {
+        isRecording = !isRecording;
+        if (isRecording) {
+          recSeconds = 0;
+          recordTimerEl.textContent = '00:00';
+          recordIcon.textContent = 'stop';
+          recordLabel.textContent = 'Parar gravação';
+          recordBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+          recordBtn.classList.add('bg-error', 'hover:bg-error');
+          recordDot.classList.remove('hidden');
+          recInterval = setInterval(() => {
+            recSeconds += 1;
+            recordTimerEl.textContent = formatTime(recSeconds);
+          }, 1000);
+        } else {
+          clearInterval(recInterval);
+          recordIcon.textContent = 'mic';
+          recordLabel.textContent = 'Gravar novamente';
+          recordBtn.classList.remove('bg-error');
+          recordBtn.classList.add('bg-primary', 'hover:bg-primary-container');
+          recordDot.classList.add('hidden');
+          playbackBtn.disabled = false;
+          playbackBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'text-on-surface-variant');
+          playbackBtn.classList.add('text-primary', 'hover:bg-secondary-container');
+        }
+      });
+
+      // Mark lesson complete toggle
+      const completeBtn = document.getElementById('complete-lesson-btn');
+      const completeLabel = document.getElementById('complete-lesson-label');
+      let isCompleted = false;
+      completeBtn.addEventListener('click', () => {
+        isCompleted = !isCompleted;
+        completeLabel.textContent = isCompleted ? 'Lição concluída' : 'Marcar lição como concluída';
+        completeBtn.classList.toggle('bg-secondary', isCompleted);
+        completeBtn.classList.toggle('bg-primary', !isCompleted);
+      });
+    })();
+  </script>
+
+
+</body></html>

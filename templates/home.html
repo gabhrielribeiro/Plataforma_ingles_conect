@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}EnglishConnect — Inglês para conversar{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <p class="eyebrow">EnglishConnect</p>
+    <h1>Aprenda, ouça, repita e converse.</h1>
+    <p class="lead">Uma plataforma simples para estudar inglês com aulas, vocabulário, diálogos e prática de pronúncia.</p>
+    {% if user.is_authenticated %}
+      <p class="notice">As aulas estarão disponíveis aqui na próxima etapa.</p>
+    {% else %}
+      <a class="button" href="{% url 'register' %}">Começar agora</a>
+    {% endif %}
+  </section>
+{% endblock %}

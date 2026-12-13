@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar conta — EnglishConnect{% endblock %}
+
+{% block content %}
+  <section class="auth-card" aria-labelledby="register-title">
+    <p class="eyebrow">Comece a aprender</p>
+    <h1 id="register-title">Criar conta de aluno</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="button full" type="submit">Criar conta</button>
+    </form>
+    <p class="form-footer">Já tem conta? <a href="{% url 'login' %}">Entre</a>.</p>
+  </section>
+{% endblock %}
