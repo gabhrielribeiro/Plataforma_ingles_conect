@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }} — EnglishConnect{% endblock %}
+
+{% block content %}
+  <a class="back-link" href="{% url 'home' %}">← Voltar às aulas</a>
+  <header class="lesson-intro">
+    <p class="eyebrow">Aula</p>
+    <h1>{{ lesson.title }}</h1>
+    {% if lesson.description %}<p class="lead">{{ lesson.description }}</p>{% endif %}
+  </header>
+
+  <section class="study-section">
+    <h2>Áudio principal</h2>
+    <p>Ouça a gravação completa da aula.</p>
+    <audio class="main-audio" controls preload="metadata">
+      <source src="{{ lesson.main_audio.url }}">
+      Seu navegador não suporta áudio.
+    </audio>
+  </section>
+
+  <section class="study-section">
+    <h2>Vocabulário</h2>
+    <p>Ouça a palavra, pratique a pronúncia e revele a tradução quando quiser.</p>
+    {% for item in lesson.vocabulary_items.all %}
+      <article class="vocab-item" data-vocab>
+        <div class="vocab-word">
+          <strong>{{ item.english }}</strong>
+          <button class="button button-light" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
+        </div>
+        <p class="translation" data-translation hidden>{{ item.portuguese }}</p>
+        <div class="practice-actions">
+          <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
+          <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+          <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
+          <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
+          <span class="record-status" aria-live="polite"></span>
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty-state">O vocabulário desta aula ainda não foi cadastrado.</p>
+    {% endfor %}
+  </section>
+
+  <section class="study-section">
+    <div class="section-heading-row">
+      <div>
+        <h2>Conversação</h2>
+        <p>Leia as falas, confira as traduções e escute cada personagem.</p>
+      </div>
+    </div>
+    {% for conversation in lesson.conversations.all %}
+      <div class="conversation" data-conversation>
+        <div class="conversation-heading">
+          <h3>{{ conversation.title }}</h3>
+          <button class="button" type="button" data-play-dialogue>▶ Reproduzir diálogo completo</button>
+        </div>
+        {% for line in conversation.lines.all %}
+          <article class="dialogue-line">
+            <span class="character">{{ line.character }}</span>
+            <p class="dialogue-english">{{ line.english_text }}</p>
+            <button class="text-button" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
+            <p class="translation" data-translation hidden>{{ line.portuguese_translation }}</p>
+            <audio controls preload="none" src="{{ line.audio.url }}" data-dialogue-audio>
+              Seu navegador não suporta áudio.
+            </audio>
+          </article>
+        {% empty %}
+          <p class="empty-state">As frases desta conversação ainda não foram cadastradas.</p>
+        {% endfor %}
+        <p class="record-status" data-dialogue-status aria-live="polite"></p>
+      </div>
+    {% empty %}
+      <p class="empty-state">Ainda não há conversações nesta aula.</p>
+    {% endfor %}
+  </section>
+
+  <script>
+    document.querySelectorAll('[data-toggle-translation]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const area = button.closest('[data-vocab], .dialogue-line');
+        const translation = area.querySelector('[data-translation]');
+        const willShow = translation.hidden;
+        translation.hidden = !willShow;
+        button.textContent = willShow ? 'Ocultar tradução' : 'Ver tradução';
+        button.setAttribute('aria-expanded', String(willShow));
+      });
+    });
+
+    document.querySelectorAll('[data-play-pronunciation]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const audio = button.closest('[data-vocab]').querySelector('[data-pronunciation]');
+        audio.currentTime = 0;
+        try { await audio.play(); } catch (error) { alert('Não foi possível reproduzir este áudio.'); }
+      });
+    });
+
+    document.querySelectorAll('[data-vocab]').forEach((card) => {
+      const recordButton = card.querySelector('[data-record]');
+      const playbackButton = card.querySelector('[data-play-recording]');
+      const status = card.querySelector('.record-status');
+      let recorder = null;
+      let chunks = [];
+      let recordingUrl = null;
+      let recordingAudio = null;
+
+      recordButton.addEventListener('click', async () => {
+        if (recorder && recorder.state === 'recording') {
+          recorder.stop();
+          recordButton.textContent = '● Gravar novamente';
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          status.textContent = 'A gravação não é compatível com este navegador.';
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          recorder = new MediaRecorder(stream);
+          recorder.addEventListener('dataavailable', (event) => {
+            if (event.data.size) chunks.push(event.data);
+          });
+          recorder.addEventListener('stop', () => {
+            const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+            if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+            recordingUrl = URL.createObjectURL(blob);
+            recordingAudio = new Audio(recordingUrl);
+            playbackButton.disabled = false;
+            status.textContent = 'Gravação pronta. Você pode ouvir sua voz.';
+            stream.getTracks().forEach((track) => track.stop());
+          });
+          recorder.start();
+          recordButton.textContent = '■ Parar gravação';
+          status.textContent = 'Gravando... fale a palavra em inglês.';
+        } catch (error) {
+          status.textContent = 'Permita o acesso ao microfone para gravar sua voz.';
+        }
+      });
+
+      playbackButton.addEventListener('click', () => {
+        if (recordingAudio) {
+          recordingAudio.currentTime = 0;
+          recordingAudio.play();
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-play-dialogue]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const conversation = button.closest('[data-conversation]');
+        const audios = Array.from(conversation.querySelectorAll('[data-dialogue-audio]'));
+        const status = conversation.querySelector('[data-dialogue-status]');
+        if (!audios.length) {
+          status.textContent = 'Não há áudios cadastrados neste diálogo.';
+          return;
+        }
+        button.disabled = true;
+        button.textContent = 'Reproduzindo...';
+        status.textContent = 'O diálogo será reproduzido frase por frase.';
+        let index = 0;
+        const playNext = () => {
+          if (index >= audios.length) {
+            button.disabled = false;
+            button.textContent = '▶ Reproduzir diálogo completo';
+            status.textContent = 'Diálogo concluído.';
+            return;
+          }
+          const audio = audios[index++];
+          audio.currentTime = 0;
+          audio.onended = playNext;
+          audio.onerror = playNext;
+          audio.play().catch(playNext);
+        };
+        playNext();
+      });
+    });
+  </script>
+{% endblock %}
