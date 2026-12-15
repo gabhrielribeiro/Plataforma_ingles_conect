@@ -56,7 +56,7 @@
           <tr>
             <td><strong>{{ item.english }}</strong></td>
             <td>{{ item.portuguese }}</td>
-            <td>
+            <td id="audio-current-{{ item.pk }}">
               {% if item.audio %}
                 <audio class="vocab-audio" controls preload="none" src="{{ item.audio.url }}"></audio>
               {% else %}
@@ -64,11 +64,12 @@
               {% endif %}
             </td>
             <td>
-              <form method="post" enctype="multipart/form-data" class="vocab-actions">
+              <form method="post" enctype="multipart/form-data" class="vocab-actions vocab-audio-form">
                 {% csrf_token %}
                 <input type="hidden" name="item_id" value="{{ item.pk }}">
-                <input type="file" name="audio_file" accept="audio/*">
-                <button class="button" type="submit" name="action" value="update_audio">Salvar áudio</button>
+                <input type="file" name="audio_file" accept="audio/*" class="vocab-audio-input" aria-label="Selecionar áudio para {{ item.english }}">
+                <button class="button vocab-save-audio" type="submit" name="action" value="update_audio">Salvar áudio</button>
+                <span class="vocab-upload-status" role="status" aria-live="polite"></span>
                 {% if item.audio %}
                   <button class="button" type="submit" name="action" value="remove_audio" onclick="return confirm('Remover o áudio desta palavra?')">Remover</button>
                 {% endif %}
@@ -86,6 +87,53 @@
 
 <script>
 (() => {
+  // O áudio individual é enviado assim que o arquivo é escolhido, sem recarregar a página.
+  document.querySelectorAll('.vocab-audio-form').forEach((audioForm) => {
+    const fileInput = audioForm.querySelector('.vocab-audio-input');
+    const saveButton = audioForm.querySelector('.vocab-save-audio');
+    const status = audioForm.querySelector('.vocab-upload-status');
+    if (!fileInput) return;
+
+    fileInput.addEventListener('change', async () => {
+      if (!fileInput.files || !fileInput.files.length) return;
+      const formData = new FormData(audioForm);
+      formData.set('action', 'update_audio');
+      saveButton.disabled = true;
+      fileInput.disabled = true;
+      status.textContent = 'Enviando...';
+      status.className = 'vocab-upload-status vocab-muted';
+
+      try {
+        const response = await fetch(window.location.href, {
+          method: 'POST',
+          body: formData,
+          headers: {'X-Requested-With': 'XMLHttpRequest'},
+          credentials: 'same-origin'
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Não foi possível salvar o áudio.');
+
+        const audioCell = document.getElementById('audio-current-' + formData.get('item_id'));
+        audioCell.replaceChildren();
+        const player = document.createElement('audio');
+        player.className = 'vocab-audio';
+        player.controls = true;
+        player.preload = 'none';
+        player.src = result.audio_url;
+        audioCell.appendChild(player);
+        status.textContent = 'Áudio salvo!';
+        status.className = 'vocab-upload-status';
+        fileInput.value = '';
+      } catch (error) {
+        status.textContent = error.message || 'Erro ao enviar o áudio.';
+        status.className = 'vocab-upload-status vocab-error';
+      } finally {
+        saveButton.disabled = false;
+        fileInput.disabled = false;
+      }
+    });
+  });
+
   const textarea = document.getElementById('vocabulary-text');
   const preview = document.getElementById('vocabulary-preview');
   const previewButton = document.getElementById('preview-vocabulary');
