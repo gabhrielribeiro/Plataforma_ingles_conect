@@ -30,8 +30,12 @@
         </div>
         <p class="translation" data-translation hidden>{{ item.portuguese }}</p>
         <div class="practice-actions">
-          <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
-          <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+          {% if item.audio %}
+            <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
+            <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+          {% else %}
+            <span class="empty-state">Áudio ainda não disponível.</span>
+          {% endif %}
           <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
           <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
           <span class="record-status" aria-live="polite"></span>
