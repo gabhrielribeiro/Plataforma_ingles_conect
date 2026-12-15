@@ -8,7 +8,7 @@ from django.urls import reverse
 from accounts.roles import SISTERS_GROUP
 from core.validators import validate_audio_file, validate_image_file
 
-from .models import Conversation, Lesson
+from .models import Conversation, Lesson, VocabularyItem
 
 
 User = get_user_model()
@@ -72,3 +72,61 @@ class LessonAdminOwnershipTests(TestCase):
         )
         self.assertEqual(forbidden_lesson.status_code, 403)
         self.assertEqual(forbidden_conversation.status_code, 403)
+
+
+
+class BulkVocabularyAdminTests(TestCase):
+    def setUp(self):
+        sisters = Group.objects.get(name=SISTERS_GROUP)
+        self.owner = User.objects.create_user('sister.vocab', password='Uma-senha-segura-123')
+        self.owner.groups.add(sisters)
+        self.owner.refresh_from_db()
+        self.lesson = Lesson.objects.create(
+            title='Vocabulário em massa',
+            description='Teste',
+            main_audio='lessons/audio/teste.mp3',
+            author=self.owner,
+        )
+        self.url = reverse('admin:lessons_lesson_vocabulary_bulk', args=[self.lesson.pk])
+
+    def test_imports_multiple_words_without_audio(self):
+        self.client.force_login(self.owner)
+
+        response = self.client.post(self.url, {
+            'action': 'import',
+            'vocabulary_text': 'Bedroom | Quarto\\nBathroom | Banheiro\\n\\nBed | Cama',
+        })
+
+        self.assertEqual(response.status_code, 302)
+        items = list(self.lesson.vocabulary_items.order_by('order'))
+        self.assertEqual(len(items), 3)
+        self.assertEqual([item.english for item in items], ['Bedroom', 'Bathroom', 'Bed'])
+        self.assertTrue(all(not item.audio for item in items))
+        self.assertEqual([item.order for item in items], [1, 2, 3])
+
+    def test_invalid_line_does_not_create_partial_records(self):
+        self.client.force_login(self.owner)
+
+        response = self.client.post(self.url, {
+            'action': 'import',
+            'vocabulary_text': 'Bedroom | Quarto\\nLinha sem separador',
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.lesson.vocabulary_items.count(), 0)
+        self.assertContains(response, 'Linha 2')
+
+    def test_teacher_cannot_manage_another_teachers_vocabulary(self):
+        another_teacher = User.objects.create_user('sister.outro', password='Uma-senha-segura-123')
+        another_teacher.groups.add(Group.objects.get(name=SISTERS_GROUP))
+        another_lesson = Lesson.objects.create(
+            title='Aula de outra professora',
+            description='Teste',
+            main_audio='lessons/audio/outra.mp3',
+            author=another_teacher,
+        )
+        self.client.force_login(self.owner)
+
+        response = self.client.get(reverse('admin:lessons_lesson_vocabulary_bulk', args=[another_lesson.pk]))
+
+        self.assertEqual(response.status_code, 403)
