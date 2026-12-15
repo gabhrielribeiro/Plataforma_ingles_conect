@@ -1,0 +1,200 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <style>
+    .vocab-wrap{max-width:1100px}
+    .vocab-panel{background:var(--body-bg,#fff);border:1px solid var(--border-color,#ddd);border-radius:8px;padding:20px;margin:18px 0}
+    .vocab-panel h2{margin-top:0}
+    .vocab-help{color:var(--body-quiet-color,#666)}
+    .vocab-textarea{width:100%;min-height:150px;box-sizing:border-box;font:14px/1.5 monospace;padding:12px}
+    .vocab-table{width:100%;border-collapse:collapse;margin-top:14px}
+    .vocab-table th,.vocab-table td{padding:10px;border-bottom:1px solid var(--border-color,#ddd);text-align:left;vertical-align:middle}
+    .vocab-table input[type=file]{max-width:240px}
+    .vocab-audio{display:block;margin-top:8px;max-width:230px}
+    .vocab-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .vocab-error{background:#fff1f0;border:1px solid #e5a6a1;padding:10px;margin:8px 0}
+    .vocab-muted{color:var(--body-quiet-color,#666)}
+    .vocab-submit{margin-top:14px}
+    @media(max-width:700px){.vocab-table,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block;width:100%;box-sizing:border-box}.vocab-table thead{display:none}.vocab-table tr{border-bottom:1px solid var(--border-color,#ddd);padding:8px 0}}
+  </style>
+{% endblock %}
+
+{% block content %}
+<div class="vocab-wrap">
+  <p><a href="{% url 'admin:lessons_lesson_change' lesson.pk %}">← Voltar para edição da aula</a></p>
+  <h1>Vocabulário: {{ lesson.title }}</h1>
+  <p class="vocab-help">Cole uma palavra e sua tradução por linha. O áudio é opcional e pode ser enviado agora ou depois.</p>
+
+  {% for error in errors %}
+    <div class="vocab-error">{{ error }}</div>
+  {% endfor %}
+
+  <section class="vocab-panel">
+    <h2>Importar várias palavras</h2>
+    <form method="post" enctype="multipart/form-data" id="bulk-vocabulary-form">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="import">
+      <input type="hidden" name="entries_count" id="entries-count" value="0">
+      <label for="vocabulary-text"><strong>Palavra em inglês | Tradução em português</strong></label>
+      <textarea class="vocab-textarea" id="vocabulary-text" name="vocabulary_text" placeholder="Bedroom | Quarto&#10;Bathroom | Banheiro&#10;Bed | Cama" required></textarea>
+      <p class="vocab-muted">Exemplo: <code>Bedroom | Quarto</code>. Linhas vazias serão ignoradas.</p>
+      <div id="vocabulary-preview"></div>
+      <button type="button" class="button" id="preview-vocabulary">Conferir palavras</button>
+      <button type="submit" class="default vocab-submit" id="save-vocabulary" disabled>Importar vocabulários</button>
+    </form>
+  </section>
+
+  <section class="vocab-panel">
+    <h2>Palavras cadastradas ({{ items|length }})</h2>
+    {% if items %}
+      <table class="vocab-table">
+        <thead><tr><th>Inglês</th><th>Português</th><th>Áudio atual</th><th>Enviar ou substituir áudio</th></tr></thead>
+        <tbody>
+        {% for item in items %}
+          <tr>
+            <td><strong>{{ item.english }}</strong></td>
+            <td>{{ item.portuguese }}</td>
+            <td>
+              {% if item.audio %}
+                <audio class="vocab-audio" controls preload="none" src="{{ item.audio.url }}"></audio>
+              {% else %}
+                <span class="vocab-muted">Sem áudio</span>
+              {% endif %}
+            </td>
+            <td>
+              <form method="post" enctype="multipart/form-data" class="vocab-actions">
+                {% csrf_token %}
+                <input type="hidden" name="item_id" value="{{ item.pk }}">
+                <input type="file" name="audio_file" accept="audio/*">
+                <button class="button" type="submit" name="action" value="update_audio">Salvar áudio</button>
+                {% if item.audio %}
+                  <button class="button" type="submit" name="action" value="remove_audio" onclick="return confirm('Remover o áudio desta palavra?')">Remover</button>
+                {% endif %}
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="vocab-muted">Nenhuma palavra cadastrada nesta aula.</p>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+(() => {
+  const textarea = document.getElementById('vocabulary-text');
+  const preview = document.getElementById('vocabulary-preview');
+  const previewButton = document.getElementById('preview-vocabulary');
+  const saveButton = document.getElementById('save-vocabulary');
+  const countInput = document.getElementById('entries-count');
+  const form = document.getElementById('bulk-vocabulary-form');
+  let parsedEntries = [];
+
+  function parseEntries() {
+    const rows = [];
+    const errors = [];
+    textarea.value.split(/\r?\n/).forEach((raw, index) => {
+      const line = raw.trim();
+      if (!line) return;
+      const pieces = line.split('|');
+      if (pieces.length !== 2 || !pieces[0].trim() || !pieces[1].trim()) {
+        errors.push('Linha ' + (index + 1) + ': use Palavra | Tradução.');
+        return;
+      }
+      const english = pieces[0].trim();
+      const portuguese = pieces[1].trim();
+      if (english.length > 160 || portuguese.length > 160) {
+        errors.push('Linha ' + (index + 1) + ': máximo de 160 caracteres por campo.');
+        return;
+      }
+      rows.push({english, portuguese});
+    });
+    return {rows, errors};
+  }
+
+  previewButton.addEventListener('click', () => {
+    const result = parseEntries();
+    parsedEntries = result.rows;
+    preview.replaceChildren();
+    saveButton.disabled = true;
+    countInput.value = '0';
+
+    if (result.errors.length) {
+      const errorBox = document.createElement('div');
+      errorBox.className = 'vocab-error';
+      errorBox.textContent = result.errors.join(' ');
+      preview.appendChild(errorBox);
+      return;
+    }
+    if (!parsedEntries.length) {
+      const empty = document.createElement('p');
+      empty.className = 'vocab-muted';
+      empty.textContent = 'Digite pelo menos uma palavra.';
+      preview.appendChild(empty);
+      return;
+    }
+
+    const heading = document.createElement('p');
+    heading.innerHTML = '<strong>' + parsedEntries.length + ' palavra(s) identificada(s).</strong> Você pode anexar um áudio individual para cada uma:';
+    preview.appendChild(heading);
+
+    const table = document.createElement('table');
+    table.className = 'vocab-table';
+    const body = document.createElement('tbody');
+    parsedEntries.forEach((entry, index) => {
+      const row = document.createElement('tr');
+      const english = document.createElement('td');
+      const portuguese = document.createElement('td');
+      const audioCell = document.createElement('td');
+      english.textContent = entry.english;
+      portuguese.textContent = entry.portuguese;
+
+      const label = document.createElement('label');
+      label.textContent = 'Áudio opcional ';
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.name = 'audio_' + index;
+      input.accept = 'audio/*';
+      label.appendChild(input);
+      audioCell.appendChild(label);
+
+      const audioPreview = document.createElement('audio');
+      audioPreview.className = 'vocab-audio';
+      audioPreview.controls = true;
+      audioPreview.hidden = true;
+      audioCell.appendChild(audioPreview);
+      input.addEventListener('change', () => {
+        if (audioPreview.src) URL.revokeObjectURL(audioPreview.src);
+        if (input.files && input.files[0]) {
+          audioPreview.src = URL.createObjectURL(input.files[0]);
+          audioPreview.hidden = false;
+        } else {
+          audioPreview.removeAttribute('src');
+          audioPreview.hidden = true;
+        }
+      });
+
+      row.append(english, portuguese, audioCell);
+      body.appendChild(row);
+    });
+    table.appendChild(body);
+    preview.appendChild(table);
+    countInput.value = String(parsedEntries.length);
+    saveButton.disabled = false;
+  });
+
+  form.addEventListener('submit', (event) => {
+    const current = parseEntries();
+    if (!parsedEntries.length || current.errors.length || current.rows.length !== parsedEntries.length ||
+        current.rows.some((entry, i) => entry.english !== parsedEntries[i].english || entry.portuguese !== parsedEntries[i].portuguese)) {
+      event.preventDefault();
+      alert('Confira novamente a prévia antes de importar.');
+    }
+  });
+})();
+</script>
+{% endblock %}
