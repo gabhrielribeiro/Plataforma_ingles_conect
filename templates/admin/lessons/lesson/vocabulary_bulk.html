@@ -68,7 +68,6 @@
                 {% csrf_token %}
                 <input type="hidden" name="item_id" value="{{ item.pk }}">
                 <input type="file" name="audio_file" accept="audio/*" class="vocab-audio-input" aria-label="Selecionar áudio para {{ item.english }}">
-                <button class="button vocab-save-audio" type="submit" name="action" value="update_audio">Salvar áudio</button>
                 <span class="vocab-upload-status" role="status" aria-live="polite"></span>
                 {% if item.audio %}
                   <button class="button" type="submit" name="action" value="remove_audio" onclick="return confirm('Remover o áudio desta palavra?')">Remover</button>
@@ -90,7 +89,6 @@
   // O áudio individual é enviado assim que o arquivo é escolhido, sem recarregar a página.
   document.querySelectorAll('.vocab-audio-form').forEach((audioForm) => {
     const fileInput = audioForm.querySelector('.vocab-audio-input');
-    const saveButton = audioForm.querySelector('.vocab-save-audio');
     const status = audioForm.querySelector('.vocab-upload-status');
     if (!fileInput) return;
 
@@ -98,7 +96,6 @@
       if (!fileInput.files || !fileInput.files.length) return;
       const formData = new FormData(audioForm);
       formData.set('action', 'update_audio');
-      saveButton.disabled = true;
       fileInput.disabled = true;
       status.textContent = 'Enviando...';
       status.className = 'vocab-upload-status vocab-muted';
@@ -128,7 +125,6 @@
         status.textContent = error.message || 'Erro ao enviar o áudio.';
         status.className = 'vocab-upload-status vocab-error';
       } finally {
-        saveButton.disabled = false;
         fileInput.disabled = false;
       }
     });
