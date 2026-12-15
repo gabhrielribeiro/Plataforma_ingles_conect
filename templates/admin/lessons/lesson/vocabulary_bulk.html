@@ -38,7 +38,7 @@
       <input type="hidden" name="action" value="import">
       <input type="hidden" name="entries_count" id="entries-count" value="0">
       <label for="vocabulary-text"><strong>Palavra em inglês | Tradução em português</strong></label>
-      <textarea class="vocab-textarea" id="vocabulary-text" name="vocabulary_text" placeholder="Bedroom | Quarto&#10;Bathroom | Banheiro&#10;Bed | Cama" required></textarea>
+      <textarea class="vocab-textarea" id="vocabulary-text" name="vocabulary_text" placeholder="Bedroom | Quarto&#10;Bathroom | Banheiro&#10;Bed | Cama" required>{{ vocabulary_text }}</textarea>
       <p class="vocab-muted">Exemplo: <code>Bedroom | Quarto</code>. Linhas vazias serão ignoradas.</p>
       <div id="vocabulary-preview"></div>
       <button type="button" class="button" id="preview-vocabulary">Conferir palavras</button>
