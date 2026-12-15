@@ -1,7 +1,7 @@
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
 
@@ -178,9 +178,17 @@ class LessonAdmin(OwnedContentAdmin):
                             field = VocabularyItem._meta.get_field('audio')
                             item.audio = field.clean(uploaded_audio, item)
                             item.save(update_fields=['audio'])
+                            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                                return JsonResponse({
+                                    'success': True,
+                                    'audio_url': item.audio.url,
+                                    'message': f'Áudio de “{item.english}” salvo com sucesso.',
+                                })
                             messages.success(request, f'Áudio de “{item.english}” atualizado.')
                             return redirect(reverse('admin:lessons_lesson_vocabulary_bulk', args=[lesson.pk]))
                         except ValidationError as exc:
+                            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                                return JsonResponse({'success': False, 'message': ' '.join(exc.messages)}, status=400)
                             errors.extend(exc.messages)
 
         context = {
