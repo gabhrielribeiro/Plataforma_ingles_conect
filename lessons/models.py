@@ -110,6 +110,7 @@ class DialogueLine(models.Model):
         upload_to=dialogue_audio_upload_path,
         storage=get_media_storage,
         validators=[validate_audio_file],
+        blank=True,
     )
     order = models.PositiveIntegerField('ordem', default=0)
 
