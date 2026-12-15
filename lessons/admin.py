@@ -131,29 +131,34 @@ class LessonAdmin(OwnedContentAdmin):
                 if not errors:
                     try:
                         field = VocabularyItem._meta.get_field('audio')
-                        with transaction.atomic():
-                            next_order = (
-                                lesson.vocabulary_items.order_by('-order')
-                                .values_list('order', flat=True)
-                                .first() or 0
+                        next_order = (
+                            lesson.vocabulary_items.order_by('-order')
+                            .values_list('order', flat=True)
+                            .first() or 0
+                        )
+                        new_items = []
+                        # Validar todos os arquivos antes de gravar qualquer registro.
+                        for index, (english, portuguese) in enumerate(parsed):
+                            item = VocabularyItem(
+                                lesson=lesson,
+                                english=english,
+                                portuguese=portuguese,
+                                order=next_order + index + 1,
                             )
-                            for index, (english, portuguese) in enumerate(parsed):
-                                item = VocabularyItem(
-                                    lesson=lesson,
-                                    english=english,
-                                    portuguese=portuguese,
-                                    order=next_order + index + 1,
-                                )
-                                uploaded_audio = request.FILES.get(f'audio_{index}')
-                                if uploaded_audio:
-                                    item.audio = field.clean(uploaded_audio, item)
+                            uploaded_audio = request.FILES.get(f'audio_{index}')
+                            if uploaded_audio:
+                                item.audio = field.clean(uploaded_audio, item)
+                            new_items.append(item)
+
+                        with transaction.atomic():
+                            for item in new_items:
                                 item.save()
-                        messages.success(request, f'{len(parsed)} vocabulário(s) importado(s) com sucesso.')
+                        messages.success(request, f'{len(new_items)} vocabulário(s) importado(s) com sucesso.')
                         return redirect(reverse('admin:lessons_lesson_vocabulary_bulk', args=[lesson.pk]))
                     except ValidationError as exc:
                         errors.extend(exc.messages)
                     except Exception:
-                        errors.append('Não foi possível concluir a importação. Nenhum vocabulário foi salvo.')
+                        errors.append('Não foi possível concluir a importação. Verifique os arquivos e tente novamente.')
 
             elif action in ('update_audio', 'remove_audio'):
                 item = lesson.vocabulary_items.filter(pk=request.POST.get('item_id')).first()
@@ -185,6 +190,7 @@ class LessonAdmin(OwnedContentAdmin):
             'lesson': lesson,
             'items': lesson.vocabulary_items.all(),
             'errors': errors,
+            'vocabulary_text': request.POST.get('vocabulary_text', '') if request.method == 'POST' else '',
             'original': lesson,
             'has_view_permission': self.has_view_permission(request, lesson),
             'has_change_permission': True,
