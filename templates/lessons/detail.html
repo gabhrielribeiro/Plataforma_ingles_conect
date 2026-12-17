@@ -30,8 +30,12 @@
         </div>
         <p class="translation" data-translation hidden>{{ item.portuguese }}</p>
         <div class="practice-actions">
-          <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
-          <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+          {% if item.audio %}
+            <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
+            <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+          {% else %}
+            <span class="empty-state">Áudio ainda não disponível.</span>
+          {% endif %}
           <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
           <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
           <span class="record-status" aria-live="polite"></span>
@@ -56,14 +60,22 @@
           <button class="button" type="button" data-play-dialogue>▶ Reproduzir diálogo completo</button>
         </div>
         {% for line in conversation.lines.all %}
-          <article class="dialogue-line">
+          <article class="dialogue-line" data-dialogue-line>
             <span class="character">{{ line.character }}</span>
             <p class="dialogue-english">{{ line.english_text }}</p>
             <button class="text-button" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
             <p class="translation" data-translation hidden>{{ line.portuguese_translation }}</p>
-            <audio controls preload="none" src="{{ line.audio.url }}" data-dialogue-audio>
-              Seu navegador não suporta áudio.
-            </audio>
+            <div class="practice-actions">
+              {% if line.audio %}
+                <audio preload="none" src="{{ line.audio.url }}" data-dialogue-audio></audio>
+                <button class="button button-light" type="button" data-play-dialogue-line>▶ Ouvir pronúncia</button>
+              {% else %}
+                <span class="empty-state">Áudio ainda não disponível.</span>
+              {% endif %}
+              <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
+              <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
+              <span class="record-status" aria-live="polite"></span>
+            </div>
           </article>
         {% empty %}
           <p class="empty-state">As frases desta conversação ainda não foram cadastradas.</p>
@@ -87,15 +99,16 @@
       });
     });
 
-    document.querySelectorAll('[data-play-pronunciation]').forEach((button) => {
+    document.querySelectorAll('[data-play-pronunciation], [data-play-dialogue-line]').forEach((button) => {
       button.addEventListener('click', async () => {
-        const audio = button.closest('[data-vocab]').querySelector('[data-pronunciation]');
+        const card = button.closest('[data-vocab], [data-dialogue-line]');
+        const audio = card.querySelector('[data-pronunciation], [data-dialogue-audio]');
         audio.currentTime = 0;
         try { await audio.play(); } catch (error) { alert('Não foi possível reproduzir este áudio.'); }
       });
     });
 
-    document.querySelectorAll('[data-vocab]').forEach((card) => {
+    document.querySelectorAll('[data-vocab], [data-dialogue-line]').forEach((card) => {
       const recordButton = card.querySelector('[data-record]');
       const playbackButton = card.querySelector('[data-play-recording]');
       const status = card.querySelector('.record-status');
@@ -149,7 +162,7 @@
     document.querySelectorAll('[data-play-dialogue]').forEach((button) => {
       button.addEventListener('click', async () => {
         const conversation = button.closest('[data-conversation]');
-        const audios = Array.from(conversation.querySelectorAll('[data-dialogue-audio]'));
+        const audios = Array.from(conversation.querySelectorAll('[data-dialogue-audio]')).filter((audio) => audio.src);
         const status = conversation.querySelector('[data-dialogue-status]');
         if (!audios.length) {
           status.textContent = 'Não há áudios cadastrados neste diálogo.';

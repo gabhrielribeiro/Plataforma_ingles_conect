@@ -73,6 +73,7 @@ class VocabularyItem(models.Model):
         upload_to=vocabulary_audio_upload_path,
         storage=get_media_storage,
         validators=[validate_audio_file],
+        blank=True,
     )
     order = models.PositiveIntegerField('ordem', default=0)
 
@@ -109,6 +110,7 @@ class DialogueLine(models.Model):
         upload_to=dialogue_audio_upload_path,
         storage=get_media_storage,
         validators=[validate_audio_file],
+        blank=True,
     )
     order = models.PositiveIntegerField('ordem', default=0)
 
@@ -119,5 +121,3 @@ class DialogueLine(models.Model):
 
     def __str__(self):
         return f'{self.character}: {self.english_text[:50]}'
-
-# Create your models here.

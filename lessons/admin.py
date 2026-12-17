@@ -1,5 +1,9 @@
-from django.contrib import admin
-from django.core.exceptions import PermissionDenied
+from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.http import Http404, JsonResponse
+from django.shortcuts import redirect, render
+from django.urls import path, reverse
 
 from accounts.roles import SISTERS_GROUP
 
@@ -74,11 +78,132 @@ class DialogueLineInline(admin.StackedInline):
 
 @admin.register(Lesson)
 class LessonAdmin(OwnedContentAdmin):
+    change_form_template = 'admin/lessons/lesson/change_form.html'
     list_display = ('title', 'author', 'is_published', 'updated_at')
     list_filter = ('is_published',)
     search_fields = ('title', 'description', 'author__username')
     list_select_related = ('author',)
     inlines = (VocabularyInline, ConversationInline)
+
+    def get_urls(self):
+        custom_urls = [
+            path(
+                '<path:object_id>/vocabulary/',
+                self.admin_site.admin_view(self.vocabulary_view),
+                name='lessons_lesson_vocabulary_bulk',
+            ),
+        ]
+        return custom_urls + super().get_urls()
+
+    def vocabulary_view(self, request, object_id):
+        lesson = self.get_object(request, object_id)
+        if lesson is None:
+            raise Http404
+        if not self.has_change_permission(request, lesson):
+            raise PermissionDenied
+
+        errors = []
+        if request.method == 'POST':
+            action = request.POST.get('action')
+
+            if action == 'import':
+                raw_text = request.POST.get('vocabulary_text', '')
+                parsed = []
+                for line_number, raw_line in enumerate(raw_text.splitlines(), start=1):
+                    line = raw_line.strip()
+                    if not line:
+                        continue
+                    if line.count('|') != 1:
+                        errors.append(f'Linha {line_number}: use o formato Palavra | Tradução.')
+                        continue
+                    english, portuguese = (part.strip() for part in line.split('|', 1))
+                    if not english or not portuguese:
+                        errors.append(f'Linha {line_number}: palavra e tradução são obrigatórias.')
+                        continue
+                    if len(english) > 160 or len(portuguese) > 160:
+                        errors.append(f'Linha {line_number}: cada campo deve ter no máximo 160 caracteres.')
+                        continue
+                    parsed.append((english, portuguese))
+
+                if not parsed and not errors:
+                    errors.append('Digite pelo menos um vocabulário para importar.')
+
+                if not errors:
+                    try:
+                        field = VocabularyItem._meta.get_field('audio')
+                        next_order = (
+                            lesson.vocabulary_items.order_by('-order')
+                            .values_list('order', flat=True)
+                            .first() or 0
+                        )
+                        new_items = []
+                        # Validar todos os arquivos antes de gravar qualquer registro.
+                        for index, (english, portuguese) in enumerate(parsed):
+                            item = VocabularyItem(
+                                lesson=lesson,
+                                english=english,
+                                portuguese=portuguese,
+                                order=next_order + index + 1,
+                            )
+                            uploaded_audio = request.FILES.get(f'audio_{index}')
+                            if uploaded_audio:
+                                item.audio = field.clean(uploaded_audio, item)
+                            new_items.append(item)
+
+                        with transaction.atomic():
+                            for item in new_items:
+                                item.save()
+                        messages.success(request, f'{len(new_items)} vocabulário(s) importado(s) com sucesso.')
+                        return redirect(reverse('admin:lessons_lesson_vocabulary_bulk', args=[lesson.pk]))
+                    except ValidationError as exc:
+                        errors.extend(exc.messages)
+                    except Exception:
+                        errors.append('Não foi possível concluir a importação. Verifique os arquivos e tente novamente.')
+
+            elif action in ('update_audio', 'remove_audio'):
+                item = lesson.vocabulary_items.filter(pk=request.POST.get('item_id')).first()
+                if item is None:
+                    raise Http404
+                if action == 'remove_audio':
+                    if item.audio:
+                        item.audio = ''
+                        item.save(update_fields=['audio'])
+                        messages.success(request, f'Áudio de “{item.english}” removido.')
+                else:
+                    uploaded_audio = request.FILES.get('audio_file')
+                    if not uploaded_audio:
+                        errors.append('Selecione um arquivo de áudio.')
+                    else:
+                        try:
+                            field = VocabularyItem._meta.get_field('audio')
+                            item.audio = field.clean(uploaded_audio, item)
+                            item.save(update_fields=['audio'])
+                            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                                return JsonResponse({
+                                    'success': True,
+                                    'audio_url': item.audio.url,
+                                    'message': f'Áudio de “{item.english}” salvo com sucesso.',
+                                })
+                            messages.success(request, f'Áudio de “{item.english}” atualizado.')
+                            return redirect(reverse('admin:lessons_lesson_vocabulary_bulk', args=[lesson.pk]))
+                        except ValidationError as exc:
+                            if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+                                return JsonResponse({'success': False, 'message': ' '.join(exc.messages)}, status=400)
+                            errors.extend(exc.messages)
+
+        context = {
+            **self.admin_site.each_context(request),
+            'opts': self.model._meta,
+            'title': f'Vocabulário — {lesson.title}',
+            'lesson': lesson,
+            'items': lesson.vocabulary_items.all(),
+            'errors': errors,
+            'vocabulary_text': request.POST.get('vocabulary_text', '') if request.method == 'POST' else '',
+            'original': lesson,
+            'has_view_permission': self.has_view_permission(request, lesson),
+            'has_change_permission': True,
+        }
+        return render(request, 'admin/lessons/lesson/vocabulary_bulk.html', context)
 
     def get_fields(self, request, obj=None):
         fields = ('title', 'description', 'cover_image', 'main_audio', 'is_published')
@@ -109,5 +234,3 @@ class ConversationAdmin(OwnedContentAdmin):
         if not request.user.is_superuser and not Lesson.objects.filter(pk=obj.lesson_id, author=request.user).exists():
             raise PermissionDenied
         super().save_model(request, obj, form, change)
-
-# Register your models here.
