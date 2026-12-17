@@ -6,3 +6,5 @@ media/*
 !media/.gitkeep
 staticfiles/
 .env
+backup_dados.json
+backup_dados_utf8.json

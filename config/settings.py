@@ -11,7 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import dj_database_url
 from pathlib import Path
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -46,6 +48,7 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'core',
     'lessons.apps.LessonsConfig',
+    'storages',
 ]
 
 MIDDLEWARE = [
@@ -82,12 +85,12 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -147,3 +150,27 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Limite máximo de upload: 200 MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 200 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 200 * 1024 * 1024
+
+# Armazenamento de arquivos
+if os.environ.get("USE_R2") == "1":
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "bucket_name": os.environ.get("R2_BUCKET_NAME"),
+                "access_key": os.environ.get("R2_ACCESS_KEY_ID"),
+                "secret_key": os.environ.get("R2_SECRET_ACCESS_KEY"),
+                "endpoint_url": os.environ.get("R2_ENDPOINT_URL"),
+                "region_name": "auto",
+                "signature_version": "s3v4",
+                "addressing_style": "path",
+                "querystring_auth": True,
+                "querystring_expire": 3600,
+                "default_acl": None,
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        },
+    }
