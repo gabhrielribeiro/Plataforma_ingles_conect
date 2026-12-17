@@ -3,7 +3,7 @@ from pathlib import Path
 from django.core.exceptions import ValidationError
 
 
-MAX_AUDIO_FILE_SIZE = 20 * 1024 * 1024  # 20 MB
+MAX_AUDIO_FILE_SIZE = 200 * 1024 * 1024  # 200 MB
 MAX_IMAGE_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 AUDIO_EXTENSIONS = {'.m4a', '.mp3', '.ogg', '.wav'}
 IMAGE_EXTENSIONS = {'.jpeg', '.jpg', '.png', '.webp'}
