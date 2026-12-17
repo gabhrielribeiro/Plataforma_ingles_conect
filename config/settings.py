@@ -173,6 +173,6 @@ if os.environ.get("USE_R2") == "1":
             },
         },
         "staticfiles": {
-            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
