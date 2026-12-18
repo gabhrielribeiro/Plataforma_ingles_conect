@@ -10,11 +10,9 @@ class StudentRegistrationForm(UserCreationForm):
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ('username', 'first_name', 'last_name', 'email')
+        fields = ('username',  'email')
         labels = {
             'username': 'Nome de usuário',
-            'first_name': 'Nome',
-            'last_name': 'Sobrenome',
         }
 
     def clean_email(self):
