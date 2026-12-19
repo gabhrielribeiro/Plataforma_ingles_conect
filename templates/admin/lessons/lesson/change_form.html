@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block object-tools-items %}
   {% if original %}
-    <li><a href="{% url 'admin:lessons_lesson_vocabulary_bulk' original.pk %}" class="historylink">Cadastro de vocabulário em massa</a></li>
+    <li><a href="{% url 'admin:lessons_lessonsection_changelist' %}?lesson__id__exact={{ original.pk }}" class="historylink">Gerenciar seções</a></li>
   {% endif %}
   {{ block.super }}
 {% endblock %}
