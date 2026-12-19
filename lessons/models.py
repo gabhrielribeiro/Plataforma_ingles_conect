@@ -64,8 +64,35 @@ class Lesson(models.Model):
         return self.title
 
 
+class LessonSection(models.Model):
+    lesson = models.ForeignKey(
+        Lesson,
+        on_delete=models.CASCADE,
+        related_name='sections',
+        verbose_name='aula',
+    )
+    title = models.CharField('título da seção', max_length=200, default='Vocabulário e conversação')
+    order = models.PositiveIntegerField('ordem', default=1)
+
+    class Meta:
+        verbose_name = 'seção da aula'
+        verbose_name_plural = 'seções da aula'
+        ordering = ('order', 'id')
+
+    def __str__(self):
+        return f'{self.lesson.title} — {self.title}'
+
+
 class VocabularyItem(models.Model):
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='vocabulary_items', verbose_name='aula')
+    section = models.ForeignKey(
+        LessonSection,
+        on_delete=models.CASCADE,
+        related_name='vocabulary_items',
+        verbose_name='seção',
+        null=True,
+        blank=True,
+    )
     english = models.CharField('palavra em inglês', max_length=160)
     portuguese = models.CharField('tradução em português', max_length=160)
     audio = models.FileField(
@@ -88,6 +115,14 @@ class VocabularyItem(models.Model):
 
 class Conversation(models.Model):
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='conversations', verbose_name='aula')
+    section = models.ForeignKey(
+        LessonSection,
+        on_delete=models.CASCADE,
+        related_name='conversations',
+        verbose_name='seção',
+        null=True,
+        blank=True,
+    )
     title = models.CharField('título', max_length=200, default='Conversação')
     order = models.PositiveIntegerField('ordem', default=0)
 
