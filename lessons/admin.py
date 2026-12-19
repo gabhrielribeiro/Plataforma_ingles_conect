@@ -105,11 +105,15 @@ class LessonAdmin(OwnedContentAdmin):
         if not request.user.is_superuser:
             obj.author = request.user
         super().save_model(request, obj, form, change)
-        LessonSection.objects.get_or_create(
-            lesson=obj,
-            order=1,
-            defaults={'title': 'Conteúdo principal'},
-        )
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        if not form.instance.sections.exists():
+            LessonSection.objects.create(
+                lesson=form.instance,
+                title='Conteúdo principal',
+                order=1,
+            )
 
 
 @admin.register(LessonSection)
