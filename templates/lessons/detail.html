@@ -69,9 +69,9 @@
                 <button class="button" type="button" data-play-dialogue>▶ Reproduzir diálogo completo</button>
               </div>
               {% for line in conversation.lines.all %}
-                <article class="dialogue-line" data-dialogue-line>
+                <article class="dialogue-line" data-dialogue-line style="display: block; width: 100%;">
                   <span class="character">{{ line.character }}</span>
-                  <p class="dialogue-english">{{ line.english_text }}</p>
+                  <p class="dialogue-english" style="display: block; width: 100%;">{{ line.english_text }}</p>
                   <button class="text-button" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
                   <p class="translation" data-translation hidden>{{ line.portuguese_translation }}</p>
                   <div class="practice-actions">
