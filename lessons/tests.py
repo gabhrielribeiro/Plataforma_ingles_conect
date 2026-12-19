@@ -8,7 +8,7 @@ from django.urls import reverse
 from accounts.roles import SISTERS_GROUP
 from core.validators import validate_audio_file, validate_image_file
 
-from .models import Conversation, Lesson, VocabularyItem
+from .models import Conversation, Lesson, LessonSection, VocabularyItem
 
 
 User = get_user_model()
@@ -87,7 +87,8 @@ class BulkVocabularyAdminTests(TestCase):
             main_audio='lessons/audio/teste.mp3',
             author=self.owner,
         )
-        self.url = reverse('admin:lessons_lesson_vocabulary_bulk', args=[self.lesson.pk])
+        self.section = LessonSection.objects.create(lesson=self.lesson, title='Memorize Vocabulary', order=1)
+        self.url = reverse('admin:lessons_lessonsection_vocabulary_bulk', args=[self.section.pk])
 
     def test_imports_multiple_words_without_audio(self):
         self.client.force_login(self.owner)
@@ -98,7 +99,7 @@ class BulkVocabularyAdminTests(TestCase):
         })
 
         self.assertEqual(response.status_code, 302)
-        items = list(self.lesson.vocabulary_items.order_by('order'))
+        items = list(self.section.vocabulary_items.order_by('order'))
         self.assertEqual(len(items), 3)
         self.assertEqual([item.english for item in items], ['Bedroom', 'Bathroom', 'Bed'])
         self.assertTrue(all(not item.audio for item in items))
@@ -113,7 +114,7 @@ class BulkVocabularyAdminTests(TestCase):
         })
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(self.lesson.vocabulary_items.count(), 0)
+        self.assertEqual(self.section.vocabulary_items.count(), 0)
         self.assertContains(response, 'Linha 2')
 
     def test_teacher_cannot_manage_another_teachers_vocabulary(self):
@@ -125,8 +126,13 @@ class BulkVocabularyAdminTests(TestCase):
             main_audio='lessons/audio/outra.mp3',
             author=another_teacher,
         )
+        another_section = LessonSection.objects.create(
+            lesson=another_lesson,
+            title='Seção da outra professora',
+            order=1,
+        )
         self.client.force_login(self.owner)
 
-        response = self.client.get(reverse('admin:lessons_lesson_vocabulary_bulk', args=[another_lesson.pk]))
+        response = self.client.get(reverse('admin:lessons_lessonsection_vocabulary_bulk', args=[another_section.pk]))
 
         self.assertEqual(response.status_code, 403)
