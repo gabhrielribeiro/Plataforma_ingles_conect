@@ -19,73 +19,89 @@
     </audio>
   </section>
 
-  <section class="study-section">
-    <h2>Vocabulário</h2>
-    <p>Ouça a palavra, pratique a pronúncia e revele a tradução quando quiser.</p>
-    {% for item in lesson.vocabulary_items.all %}
-      <article class="vocab-item" data-vocab>
-        <div class="vocab-word">
-          <strong>{{ item.english }}</strong>
-          <button class="button button-light" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
-        </div>
-        <p class="translation" data-translation hidden>{{ item.portuguese }}</p>
-        <div class="practice-actions">
-          {% if item.audio %}
-            <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
-            <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
-          {% else %}
-            <span class="empty-state">Áudio ainda não disponível.</span>
-          {% endif %}
-          <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
-          <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
-          <span class="record-status" aria-live="polite"></span>
-        </div>
-      </article>
-    {% empty %}
-      <p class="empty-state">O vocabulário desta aula ainda não foi cadastrado.</p>
-    {% endfor %}
-  </section>
+  {% for section in lesson.sections.all %}
+    <section class="study-section lesson-content-section">
+      <h2>{{ section.title }}</h2>
 
-  <section class="study-section">
-    <div class="section-heading-row">
-      <div>
-        <h2>Conversação</h2>
-        <p>Leia as falas, confira as traduções e escute cada personagem.</p>
-      </div>
-    </div>
-    {% for conversation in lesson.conversations.all %}
-      <div class="conversation" data-conversation>
-        <div class="conversation-heading">
-          <h3>{{ conversation.title }}</h3>
-          <button class="button" type="button" data-play-dialogue>▶ Reproduzir diálogo completo</button>
-        </div>
-        {% for line in conversation.lines.all %}
-          <article class="dialogue-line" data-dialogue-line>
-            <span class="character">{{ line.character }}</span>
-            <p class="dialogue-english">{{ line.english_text }}</p>
-            <button class="text-button" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
-            <p class="translation" data-translation hidden>{{ line.portuguese_translation }}</p>
-            <div class="practice-actions">
-              {% if line.audio %}
-                <audio preload="none" src="{{ line.audio.url }}" data-dialogue-audio></audio>
-                <button class="button button-light" type="button" data-play-dialogue-line>▶ Ouvir pronúncia</button>
-              {% else %}
-                <span class="empty-state">Áudio ainda não disponível.</span>
-              {% endif %}
-              <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
-              <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
-              <span class="record-status" aria-live="polite"></span>
+      {% with vocabulary=section.vocabulary_items.all %}
+        {% if vocabulary %}
+          <div class="section-heading-row">
+            <div>
+              <h3>Vocabulário</h3>
+              <p>Ouça cada palavra, pratique a pronúncia e revele a tradução quando quiser.</p>
             </div>
-          </article>
-        {% empty %}
-          <p class="empty-state">As frases desta conversação ainda não foram cadastradas.</p>
-        {% endfor %}
-        <p class="record-status" data-dialogue-status aria-live="polite"></p>
-      </div>
-    {% empty %}
-      <p class="empty-state">Ainda não há conversações nesta aula.</p>
-    {% endfor %}
-  </section>
+          </div>
+          {% for item in vocabulary %}
+            <article class="vocab-item" data-vocab>
+              <div class="vocab-word">
+                <strong>{{ item.english }}</strong>
+                <button class="button button-light" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
+              </div>
+              <p class="translation" data-translation hidden>{{ item.portuguese }}</p>
+              <div class="practice-actions">
+                {% if item.audio %}
+                  <audio preload="none" src="{{ item.audio.url }}" data-pronunciation></audio>
+                  <button class="button button-light" type="button" data-play-pronunciation>▶ Ouvir pronúncia</button>
+                {% else %}
+                  <span class="empty-state">Áudio ainda não disponível.</span>
+                {% endif %}
+                <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
+                <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
+                <span class="record-status" aria-live="polite"></span>
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% with conversations=section.conversations.all %}
+        {% if conversations %}
+          <div class="section-heading-row">
+            <div>
+              <h3>Conversação</h3>
+              <p>Leia as falas, confira as traduções e escute cada personagem.</p>
+            </div>
+          </div>
+          {% for conversation in conversations %}
+            <div class="conversation" data-conversation>
+              <div class="conversation-heading">
+                <h4>{{ conversation.title }}</h4>
+                <button class="button" type="button" data-play-dialogue>▶ Reproduzir diálogo completo</button>
+              </div>
+              {% for line in conversation.lines.all %}
+                <article class="dialogue-line" data-dialogue-line>
+                  <span class="character">{{ line.character }}</span>
+                  <p class="dialogue-english">{{ line.english_text }}</p>
+                  <button class="text-button" type="button" data-toggle-translation aria-expanded="false">Ver tradução</button>
+                  <p class="translation" data-translation hidden>{{ line.portuguese_translation }}</p>
+                  <div class="practice-actions">
+                    {% if line.audio %}
+                      <audio preload="none" src="{{ line.audio.url }}" data-dialogue-audio></audio>
+                      <button class="button button-light" type="button" data-play-dialogue-line>▶ Ouvir pronúncia</button>
+                    {% else %}
+                      <span class="empty-state">Áudio ainda não disponível.</span>
+                    {% endif %}
+                    <button class="button button-light" type="button" data-record>● Gravar minha voz</button>
+                    <button class="button button-light" type="button" data-play-recording disabled>▶ Ouvir minha gravação</button>
+                    <span class="record-status" aria-live="polite"></span>
+                  </div>
+                </article>
+              {% empty %}
+                <p class="empty-state">As frases desta conversação ainda não foram cadastradas.</p>
+              {% endfor %}
+              <p class="record-status" data-dialogue-status aria-live="polite"></p>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% if not section.vocabulary_items.exists and not section.conversations.exists %}
+        <p class="empty-state">Esta seção ainda não possui conteúdo cadastrado.</p>
+      {% endif %}
+    </section>
+  {% empty %}
+    <p class="empty-state">O conteúdo desta aula ainda não foi organizado em seções.</p>
+  {% endfor %}
 
   <script>
     document.querySelectorAll('[data-toggle-translation]').forEach((button) => {
