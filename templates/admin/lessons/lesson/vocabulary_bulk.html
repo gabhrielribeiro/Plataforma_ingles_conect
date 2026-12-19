@@ -23,8 +23,8 @@
 
 {% block content %}
 <div class="vocab-wrap">
-  <p><a href="{% url 'admin:lessons_lesson_change' lesson.pk %}">← Voltar para edição da aula</a></p>
-  <h1>Vocabulário: {{ lesson.title }}</h1>
+  <p><a href="{% url 'admin:lessons_lessonsection_change' section.pk %}">← Voltar para edição da seção</a></p>
+  <h1>Vocabulário: {{ lesson.title }} — {{ section.title }}</h1>
   <p class="vocab-help">Cole uma palavra e sua tradução por linha. O áudio é opcional e pode ser enviado agora ou depois.</p>
 
   {% for error in errors %}
