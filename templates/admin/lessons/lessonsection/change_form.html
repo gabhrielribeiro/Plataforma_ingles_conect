@@ -1,0 +1,8 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+{% block object-tools-items %}
+  {% if original %}
+    <li><a href="{% url 'admin:lessons_lessonsection_vocabulary_bulk' original.pk %}" class="historylink">Cadastro de vocabulário em massa</a></li>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
