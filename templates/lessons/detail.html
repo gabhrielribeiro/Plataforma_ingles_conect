@@ -104,6 +104,23 @@
   {% endfor %}
 
   <script>
+    // Algumas conversações antigas foram cadastradas como uma única frase
+    // contendo vários turnos (A: ... B: ...). Separe esses turnos visualmente.
+    document.querySelectorAll('[data-dialogue-line]').forEach((line) => {
+      [line.querySelector('.dialogue-english'), line.querySelector('[data-translation]')]
+        .filter(Boolean)
+        .forEach((textBlock) => {
+          const parts = textBlock.textContent.trim().split(/(?=[AB]:\\s*)/).filter(Boolean);
+          if (parts.length < 2) return;
+          textBlock.replaceChildren(...parts.map((part) => {
+            const turn = document.createElement('span');
+            turn.style.display = 'block';
+            turn.textContent = part.trim();
+            return turn;
+          }));
+        });
+    });
+
     document.querySelectorAll('[data-toggle-translation]').forEach((button) => {
       button.addEventListener('click', () => {
         const area = button.closest('[data-vocab], .dialogue-line');
