@@ -6,19 +6,111 @@
   <section class="auth-card" aria-labelledby="register-title">
     <p class="eyebrow">Comece a aprender</p>
     <h1 id="register-title">Criar conta de aluno</h1>
-    <form method="post" novalidate>
+    <form method="post" novalidate id="registration-form">
       {% csrf_token %}
       {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       {% for field in form %}
         <div class="field">
           <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-          {{ field }}
+          {% if field.field.widget.input_type == 'password' %}
+            <div class="password-field">
+              {{ field }}
+              <button class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+            </div>
+          {% else %}
+            {{ field }}
+          {% endif %}
           {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
           {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
         </div>
       {% endfor %}
-      <button class="button full" type="submit">Criar conta</button>
+      <button class="button full" type="submit" id="register-submit">
+        <span class="submit-spinner" aria-hidden="true"></span>
+        <span class="submit-label">Criar conta</span>
+      </button>
     </form>
     <p class="form-footer">Já tem conta? <a href="{% url 'login' %}">Entre</a>.</p>
   </section>
+
+  <style>
+    .password-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .password-field input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .password-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--primary, #2563eb);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 4px;
+      white-space: nowrap;
+    }
+
+    .password-toggle:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    #register-submit .submit-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      vertical-align: middle;
+      animation: register-spin 0.7s linear infinite;
+    }
+
+    #register-submit.is-loading .submit-spinner {
+      display: inline-block;
+    }
+
+    #register-submit.is-loading {
+      opacity: 0.8;
+      cursor: wait;
+    }
+
+    @keyframes register-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll('.password-toggle').forEach((toggle) => {
+      toggle.addEventListener('click', () => {
+        const input = toggle.parentElement.querySelector('input');
+        const showing = input.type === 'text';
+
+        input.type = showing ? 'password' : 'text';
+        toggle.textContent = showing ? 'Mostrar' : 'Ocultar';
+        toggle.setAttribute('aria-label', showing ? 'Mostrar senha' : 'Ocultar senha');
+        toggle.setAttribute('aria-pressed', String(!showing));
+      });
+    });
+
+    const registrationForm = document.getElementById('registration-form');
+    const registerButton = document.getElementById('register-submit');
+
+    registrationForm.addEventListener('submit', () => {
+      if (registerButton.disabled) return;
+
+      registerButton.disabled = true;
+      registerButton.classList.add('is-loading');
+      registerButton.querySelector('.submit-label').textContent = 'Cadastrando...';
+      registerButton.setAttribute('aria-busy', 'true');
+    });
+  </script>
 {% endblock %}
