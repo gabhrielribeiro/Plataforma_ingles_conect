@@ -22,11 +22,53 @@
             <div class="lesson-card-content">
               <h2>{{ lesson.title }}</h2>
               <p>{{ lesson.description|truncatewords:24 }}</p>
-              <a class="button" href="{% url 'lesson_detail' lesson.pk %}">Abrir aula</a>
+              <a class="button lesson-open-button" href="{% url 'lesson_detail' lesson.pk %}">
+                <span class="lesson-open-spinner" aria-hidden="true"></span>
+                <span class="lesson-open-label">Abrir aula</span>
+              </a>
             </div>
           </article>
         {% endfor %}
       </section>
+      <style>
+        .lesson-open-button.is-loading {
+          pointer-events: none;
+          opacity: 0.8;
+          cursor: wait;
+        }
+
+        .lesson-open-spinner {
+          display: none;
+          width: 15px;
+          height: 15px;
+          margin-right: 8px;
+          border: 2px solid currentColor;
+          border-right-color: transparent;
+          border-radius: 50%;
+          vertical-align: middle;
+          animation: lesson-open-spin 0.7s linear infinite;
+        }
+
+        .lesson-open-button.is-loading .lesson-open-spinner {
+          display: inline-block;
+        }
+
+        @keyframes lesson-open-spin {
+          to { transform: rotate(360deg); }
+        }
+      </style>
+      <script>
+        document.querySelectorAll('.lesson-open-button').forEach((button) => {
+          button.addEventListener('click', () => {
+            if (button.classList.contains('is-loading')) return;
+
+            button.classList.add('is-loading');
+            button.setAttribute('aria-disabled', 'true');
+            button.setAttribute('aria-busy', 'true');
+            button.querySelector('.lesson-open-label').textContent = 'Abrindo aula...';
+          });
+        });
+      </script>
     {% else %}
       <p class="empty-state">Ainda não há aulas publicadas. Volte em breve!</p>
     {% endif %}
