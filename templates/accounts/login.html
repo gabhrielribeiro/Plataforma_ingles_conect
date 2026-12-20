@@ -6,7 +6,7 @@
   <section class="auth-card" aria-labelledby="login-title">
     <p class="eyebrow">Acesso do aluno</p>
     <h1 id="login-title">Entrar</h1>
-    <form method="post" novalidate>
+    <form method="post" novalidate id="login-form">
       {% csrf_token %}
       {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       {% for field in form %}
@@ -16,8 +16,32 @@
           {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
         </div>
       {% endfor %}
-      <button class="button full" type="submit">Entrar</button>
+      <button class="button full login-submit" type="submit" id="login-submit">
+        <span class="login-spinner" aria-hidden="true"></span>
+        <span class="login-submit-text">Entrar</span>
+      </button>
+      <p class="login-loading-message" id="login-loading-message" role="status" aria-live="polite"></p>
     </form>
     <p class="form-footer">Ainda não tem conta? <a href="{% url 'register' %}">Cadastre-se</a>.</p>
   </section>
+
+  <script>
+    (() => {
+      const form = document.getElementById('login-form');
+      const button = document.getElementById('login-submit');
+      const message = document.getElementById('login-loading-message');
+
+      if (!form || !button) return;
+
+      form.addEventListener('submit', () => {
+        if (button.disabled) return;
+
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        button.querySelector('.login-spinner').classList.add('is-visible');
+        button.querySelector('.login-submit-text').textContent = 'Entrando...';
+        message.textContent = 'Estamos verificando seus dados. Aguarde um instante.';
+      });
+    })();
+  </script>
 {% endblock %}
