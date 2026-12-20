@@ -92,3 +92,37 @@ small { color: var(--muted); display: block; font-size: .8rem; margin-top: .3rem
   .conversation-heading { align-items: flex-start; }
   .practice-actions .button { flex: 1 1 100%; text-align: center; }
 }
+
+
+/* Feedback de carregamento no login */
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+}
+.login-submit:disabled {
+  opacity: .8;
+}
+.login-spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: login-spin .7s linear infinite;
+}
+.login-spinner.is-visible {
+  display: inline-block;
+}
+.login-loading-message {
+  min-height: 1.25rem;
+  margin: .65rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+  text-align: center;
+}
+@keyframes login-spin {
+  to { transform: rotate(360deg); }
+}
