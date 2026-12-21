@@ -26,9 +26,7 @@ button, input { font: inherit; }
 .site-header::after { content: ""; display: block; height: 3px; background: linear-gradient(90deg, #f7b18c, var(--orange), #f7b18c); }
 .nav { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .brand { display: inline-flex; align-items: center; gap: .85rem; color: var(--ink); text-decoration: none; min-width: 0; }
-.brand-mark { width: 58px; height: 58px; flex: 0 0 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--orange); color: white; font-family: Georgia, "Times New Roman", serif; line-height: .98; box-shadow: 0 4px 12px rgba(230,83,10,.18); }
-.brand-mark span { font-size: 1.05rem; }
-.brand-mark em { font-size: 1rem; }
+.brand-mark { width: 58px; height: 58px; flex: 0 0 58px; display: grid; place-items: center; border-radius: 50%; background: var(--orange); color: #fff; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 1.15rem; font-weight: 850; letter-spacing: -.06em; box-shadow: 0 4px 12px rgba(230,83,10,.18); }
 .brand-name { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -.035em; }
 nav { display: flex; align-items: center; gap: 1.15rem; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 650; }
@@ -134,9 +132,7 @@ small { color: var(--muted); display: block; font-size: .82rem; margin-top: .35r
 @media (max-width: 680px) {
   .nav { min-height: 72px; }
   .brand { gap: .55rem; }
-  .brand-mark { width: 48px; height: 48px; flex-basis: 48px; }
-  .brand-mark span { font-size: .88rem; }
-  .brand-mark em { font-size: .86rem; }
+  .brand-mark { width: 58px; height: 58px; flex-basis: 58px; font-size: 1.15rem; }
   .brand-name { font-size: 1.18rem; }
   nav { gap: .7rem; font-size: .9rem; }
   .welcome { display: none; }
@@ -147,8 +143,10 @@ small { color: var(--muted); display: block; font-size: .82rem; margin-top: .35r
   .practice-actions .button { flex: 1 1 calc(50% - .65rem); text-align: center; }
 }
 @media (max-width: 420px) {
-  .brand-name { display: none; }
-  nav { gap: .6rem; }
+  .brand { gap: .45rem; }
+  .brand-mark { width: 52px; height: 52px; flex-basis: 52px; font-size: 1.05rem; }
+  .brand-name { display: inline; font-size: .98rem; white-space: nowrap; }
+  nav { gap: .55rem; font-size: .85rem; }
   .nav-home { padding: .55rem .75rem; }
   .auth-card { padding: 1.25rem; }
   .practice-actions .button { flex-basis: 100%; }
