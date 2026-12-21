@@ -154,3 +154,75 @@ small { color: var(--muted); display: block; font-size: .82rem; margin-top: .35r
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Ajustes responsivos para celulares e tablets */
+img, video, iframe { max-width: 100%; }
+audio { max-width: 100%; }
+button, .button { touch-action: manipulation; }
+.container { min-width: 0; }
+
+@media (max-width: 680px) {
+  .container { width: min(100% - 1.5rem, 100%); }
+  .nav {
+    min-height: auto;
+    padding-block: .8rem;
+    flex-wrap: wrap;
+    row-gap: .65rem;
+  }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand-name { font-size: clamp(1rem, 4.2vw, 1.2rem); }
+  nav {
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .55rem .9rem;
+  }
+  nav a, nav button { min-height: 40px; display: inline-flex; align-items: center; }
+  .page-content { min-height: calc(100vh - 190px); padding-block: 1.5rem 2.5rem; }
+  .hero { width: 100%; margin: .5rem auto 1.5rem; padding: 1.6rem 1.1rem; border-radius: 1rem; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); overflow-wrap: anywhere; }
+  .lead { font-size: 1rem; line-height: 1.6; }
+  .page-heading { padding-top: .5rem; }
+  .page-heading h1, .lesson-intro h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+  .lesson-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .lesson-card-content, .study-section { padding: 1rem; }
+  .lesson-intro { padding: 1rem; }
+  .section-heading-row, .vocab-word, .conversation-heading { align-items: flex-start; }
+  .vocab-word { flex-direction: column; }
+  .practice-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .practice-actions .button { width: 100%; min-width: 0; padding: .7rem .55rem; font-size: .9rem; }
+  .main-audio, .dialogue-line audio { width: 100%; }
+  .dialogue-line { padding: .8rem; overflow-wrap: anywhere; }
+  .auth-card { width: 100%; margin: .5rem auto; }
+  .site-footer { padding: 1rem 0; }
+}
+
+@media (max-width: 420px) {
+  .container { width: min(100% - 1.25rem, 100%); }
+  .nav { align-items: center; }
+  .brand { gap: .45rem; }
+  .brand-mark { width: 48px; height: 48px; flex-basis: 48px; font-size: 1rem; }
+  .brand-name { display: inline; font-size: .98rem; white-space: normal; line-height: 1.1; }
+  nav { justify-content: space-between; gap: .4rem; font-size: .88rem; }
+  nav .button.small { padding: .55rem .75rem; }
+  .hero { text-align: left; }
+  .hero .button { width: 100%; }
+  .practice-actions { grid-template-columns: minmax(0, 1fr); }
+  .section-heading-row { flex-direction: column; }
+  .auth-card { padding: 1.1rem; }
+  input { min-width: 0; }
+}
+
+@media (max-width: 340px) {
+  .brand-name { font-size: .9rem; }
+  nav { font-size: .82rem; }
+  .button { padding: .7rem .8rem; }
+}
+
+/* Evita que tabelas e conteúdos largos quebrem o layout no celular */
+@media (max-width: 680px) {
+  table { display: block; width: 100%; overflow-x: auto; }
+  pre, code { overflow-wrap: anywhere; white-space: pre-wrap; }
+  .page-content > * { min-width: 0; }
+}
