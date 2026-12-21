@@ -226,3 +226,87 @@ button, .button { touch-action: manipulation; }
   pre, code { overflow-wrap: anywhere; white-space: pre-wrap; }
   .page-content > * { min-width: 0; }
 }
+
+/* Menu sanduíche: navegação compacta e empilhada em telas pequenas */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--orange-dark);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.menu-toggle span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.menu-toggle:focus-visible { outline: 3px solid rgba(230,83,10,.25); outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    column-gap: .75rem;
+    row-gap: 0;
+    padding-block: .7rem;
+  }
+  .brand { grid-column: 1; grid-row: 1; }
+  .menu-toggle { display: flex; grid-column: 2; grid-row: 1; justify-self: end; }
+  .nav > nav {
+    display: none;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    padding: .8rem 0 .25rem;
+    margin-top: .7rem;
+    border-top: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: .45rem;
+  }
+  .nav > nav.is-open { display: flex; }
+  .nav > nav > a,
+  .nav > nav > .inline-form,
+  .nav > nav > .inline-form button {
+    width: 100%;
+  }
+  .nav > nav > a,
+  .nav > nav > .inline-form button {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .7rem 1rem;
+    border-radius: .7rem;
+    text-align: center;
+  }
+  .nav > nav > a:not(.button) {
+    background: var(--orange-pale);
+    color: var(--orange-dark);
+    font-weight: 750;
+  }
+  .nav > nav > .inline-form button {
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+  .nav > nav > .welcome { display: block; text-align: center; padding: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none; }
+}
