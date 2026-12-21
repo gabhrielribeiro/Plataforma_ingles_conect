@@ -15,7 +15,10 @@
           <span class="brand-mark" aria-hidden="true">EC</span>
           <span class="brand-name">EnglishConnect</span>
         </a>
-        <nav aria-label="Navegação principal">
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Navegação principal">
           {% if user.is_authenticated %}
             <a class="nav-home" href="{% url 'home' %}">Início</a>
             <span class="welcome">Olá, {{ user.get_short_name|default:user.username }}</span>
@@ -42,5 +45,25 @@
     <footer class="site-footer">
       <div class="container">EnglishConnect <span>·</span> Aprenda, pratique e evolua.</div>
     </footer>
+    <script>
+      (() => {
+        const toggle = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector("#primary-navigation");
+        if (!toggle || !navigation) return;
+        toggle.addEventListener("click", () => {
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+          toggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+          navigation.classList.toggle("is-open", !isOpen);
+        });
+        navigation.addEventListener("click", (event) => {
+          if (event.target.closest("a")) {
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Abrir menu");
+            navigation.classList.remove("is-open");
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
