@@ -44,6 +44,7 @@ class Lesson(models.Model):
         upload_to=lesson_audio_upload_path,
         storage=get_media_storage,
         validators=[validate_audio_file],
+        blank=True,
     )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
