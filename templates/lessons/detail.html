@@ -12,11 +12,15 @@
 
   <section class="study-section">
     <h2>Áudio principal</h2>
-    <p>Ouça a gravação completa da aula.</p>
-    <audio class="main-audio" controls preload="metadata">
-      <source src="{{ lesson.main_audio.url }}">
-      Seu navegador não suporta áudio.
-    </audio>
+    {% if lesson.main_audio %}
+      <p>Ouça a gravação completa da aula.</p>
+      <audio class="main-audio" controls preload="metadata">
+        <source src="{{ lesson.main_audio.url }}">
+        Seu navegador não suporta áudio.
+      </audio>
+    {% else %}
+      <p class="empty-state">O áudio principal desta aula ainda não foi cadastrado.</p>
+    {% endif %}
   </section>
 
   {% for section in lesson.sections.all %}
