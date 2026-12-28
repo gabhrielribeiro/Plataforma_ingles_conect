@@ -20,7 +20,6 @@
       <div class="container nav">
         <a class="brand" href="{% url 'home' %}">English<span>Connect</span></a>
         <nav aria-label="Navegação principal">
-          <button class="button small pwa-install-button" id="pwa-install-button" type="button" hidden>Instalar app</button>
           {% if user.is_authenticated %}
             <span class="welcome">Olá, {{ user.get_short_name|default:user.username }}</span>
             <form action="{% url 'logout' %}" method="post" class="inline-form">
