@@ -126,3 +126,35 @@ small { color: var(--muted); display: block; font-size: .8rem; margin-top: .3rem
 @keyframes login-spin {
   to { transform: rotate(360deg); }
 }
+
+
+/* O botão de instalação só aparece quando o navegador oferece a instalação. */
+.pwa-install-button[hidden] { display: none; }
+
+
+/* Ação de instalação separada do botão principal na página inicial. */
+.hero-install {
+  margin: 0 0 1rem;
+}
+
+.hero-install .pwa-install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  padding: .7rem 1.1rem;
+  color: var(--pine);
+  background: #edf5e9;
+  border: 1px solid #b9d2b2;
+  border-radius: .55rem;
+  box-shadow: 0 2px 5px rgba(33, 82, 42, .08);
+}
+
+.hero-install .pwa-install-button:hover {
+  background: #e1eedb;
+  border-color: var(--pine);
+}
+
+.hero-install .pwa-install-button[hidden] {
+  display: none;
+}

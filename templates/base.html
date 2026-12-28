@@ -4,8 +4,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21522a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="Aprenda inglês com as aulas e materiais do EnglishConnect.">
+    <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+    <link rel="icon" href="{% static 'icons/pwa-192.svg' %}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{% static 'icons/pwa-192.svg' %}">
     <title>{% block title %}EnglishConnect{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/pwa.js' %}" defer></script>
   </head>
   <body>
     <header class="site-header">
