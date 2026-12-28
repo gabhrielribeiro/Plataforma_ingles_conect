@@ -1,6 +1,5 @@
 const CACHE_NAME = "englishconnect-shell-v1";
 const APP_SHELL = [
-  "/",
   "/static/manifest.webmanifest",
   "/static/css/app.css",
   "/static/js/pwa.js",
