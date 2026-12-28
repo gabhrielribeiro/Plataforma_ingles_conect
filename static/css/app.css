@@ -126,3 +126,7 @@ small { color: var(--muted); display: block; font-size: .8rem; margin-top: .3rem
 @keyframes login-spin {
   to { transform: rotate(360deg); }
 }
+
+
+/* O botão de instalação só aparece quando o navegador oferece a instalação. */
+.pwa-install-button[hidden] { display: none; }
